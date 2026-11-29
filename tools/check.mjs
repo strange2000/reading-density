@@ -62,20 +62,23 @@ for (const cs of manifest.content_scripts ?? []) {
   for (const f of [...(cs.js ?? []), ...(cs.css ?? [])]) refs.add(f);
 }
 if (manifest.action?.default_popup) refs.add(manifest.action.default_popup);
-for (const f of Object.values(manifest.icons ?? {})) refs.add(f);
-for (const f of Object.values(manifest.action?.default_icon ?? {})) refs.add(f);
+// 图标单独在下一节按「还原链路」检查（它们不入库，干净 clone 上本来就不在）
 
 const missing = [...refs].filter((f) => !exists(join('ext', f)));
-if (missing.length === 0) ok('manifest 引用的文件齐全', `${refs.size} 个`);
-else bad('manifest 引用的文件齐全', `缺 ${missing.join('、')}（图标要先跑 sh ext/icons/restore-icons.sh）`);
+if (missing.length === 0) ok('manifest 引用的文件齐全', `${refs.size} 个（图标另查）`);
+else bad('manifest 引用的文件齐全', `缺 ${missing.join('、')}`);
 
 // ---------------------------------------------------------------- 4. 图标还原链路完整
-// 图标本体不入库，只入 *.b64 源文件，由 restore-icons.sh 还原。
+// 图标本体不入库（.gitignore 排除），只入 *.b64 源文件，由 restore-icons.sh 还原。
+// 所以「PNG 不在」在干净 clone 上是正常的：只要 .b64 在，就算这条链路成立；
+// 只有在 .b64 也缺的时候才是真问题。
 const iconFiles = Object.values(manifest.icons ?? {});
+const pngMissing = iconFiles.filter((f) => !exists(join('ext', f)));
 const b64Missing = iconFiles.filter((f) => !exists(join('ext', f + '.b64')));
 if (!exists('ext/icons/restore-icons.sh')) bad('ext/icons/restore-icons.sh 存在');
-else if (b64Missing.length) bad('图标 .b64 源文件齐全', `缺 ${b64Missing.join('、')} 的 .b64`);
-else ok('图标还原链路', `restore-icons.sh + ${iconFiles.length} 个 .b64`);
+else if (b64Missing.length) bad('图标 .b64 源文件齐全', `缺 ${b64Missing.join('、')} 的 .b64（没有源文件就还原不出来）`);
+else if (pngMissing.length) ok('图标还原链路', `4 个 .b64 都在；PNG 待还原（干净 clone 上正常）`);
+else ok('图标还原链路', `restore-icons.sh + ${iconFiles.length} 个 .b64，PNG 已还原`);
 note(`b64 目录实际文件：${readdirSync(join(ROOT, 'ext/icons')).join(', ')}`);
 
 // ---------------------------------------------------------------- 5. 脚本里的目录名不能说谎
