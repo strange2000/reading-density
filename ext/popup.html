@@ -6,10 +6,10 @@
 <style>
   :root{--ink:#14181d;--sub:#68707c;--line:#e3e7ec;--bg:#fff;--accent:#2f6fed}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{width:296px;background:var(--bg);color:var(--ink);
+  body{width:318px;background:var(--bg);color:var(--ink);
     font:13px/1.5 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;
-    padding:12px 14px 14px}
-  header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+    padding:12px 14px 10px}
+  header{display:flex;align-items:center;gap:8px;margin-bottom:16px}
   h1{font-size:14px;font-weight:600;letter-spacing:.2px}
   .switch{margin-left:auto;position:relative;width:42px;height:24px;flex:none}
   .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0}
@@ -19,16 +19,44 @@
     background:#fff;border-radius:50%;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.28)}
   .switch input:checked + i{background:var(--accent);box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
   .switch input:checked + i::after{left:21px}
-  .row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-  .lbl{width:34px;flex:none;font-size:11.5px;color:var(--sub)}
-  .seg{display:flex;flex:1;gap:4px}
+
+  .row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .lbl{width:28px;flex:none;font-size:11.5px;color:var(--sub)}
+  .track{flex:1;display:flex;align-items:center}
+  .val{width:48px;flex:none;text-align:right;font-size:12px;font-weight:600;
+    font-variant-numeric:tabular-nums}
+
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;
+    background:transparent;margin:0;display:block}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;background:#dde2e9;border-radius:2px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;
+    margin-top:-8px;border-radius:50%;background:var(--accent);
+    box-shadow:0 1px 3px rgba(16,24,40,.35)}
+
+  .seg{display:flex;gap:6px;margin:2px 0 12px}
   .seg button{flex:1;border:1px solid var(--line);background:#fff;color:#3d4551;
-    font:12px/1 inherit;padding:8px 0;border-radius:8px;cursor:pointer}
+    font:12px/1 inherit;padding:8px 0;border-radius:8px}
   .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-  .meta{font-size:11px;color:var(--sub);line-height:1.65;border-top:1px solid var(--line);
-    margin-top:4px;padding-top:9px}
+
+  .peek{width:100%;margin:0 0 12px;border:1px dashed #cfd6df;background:#fafbfc;color:#3d4551;
+    font:12.5px/1 inherit;padding:10px;border-radius:8px}
+  .peek.on{border-style:solid;border-color:#e8a33d;background:#fff7e8;color:#8a5a00;font-weight:600}
+
+  .site{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:11.5px;color:var(--sub)}
+  .site .dom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    color:var(--ink);font-weight:500}
+  .mini{border:1px solid var(--line);background:#fff;color:#4a525e;font:11px/1 inherit;
+    padding:6px 9px;border-radius:6px}
+  .mini.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+  .meta{font-size:11.5px;color:var(--sub);line-height:1.6;border-top:1px solid var(--line);
+    padding-top:10px;font-variant-numeric:tabular-nums}
   .meta b{color:var(--ink);font-weight:600}
-  .hint{font-size:10.5px;color:#8b939e;margin-top:7px;line-height:1.6}
+  .hint{font-size:10.5px;color:#8b939e;margin-top:6px;line-height:1.6}
+
+  .reset{display:block;width:100%;margin:8px 0 0;background:none;border:0;
+    color:#98a0ab;font:11px/1 inherit;padding:9px;text-align:center}
+  .reset.armed{color:#c0392b;font-weight:600}
 </style>
 </head>
 <body>
@@ -39,25 +67,35 @@
 
   <div class="row">
     <span class="lbl">字号</span>
-    <div class="seg" id="segFont">
-      <button data-font="14">14</button>
-      <button data-font="16">16</button>
-      <button data-font="18">18</button>
-      <button data-font="21">21</button>
-    </div>
+    <span class="track"><input type="range" id="fontRange" min="12" max="24" step="0.5"></span>
+    <span class="val" id="fontVal">18</span>
   </div>
 
   <div class="row">
     <span class="lbl">密度</span>
-    <div class="seg" id="segDensity">
-      <button data-d="0">松</button>
-      <button data-d="1">紧凑</button>
-      <button data-d="2">极简</button>
-    </div>
+    <span class="track"><input type="range" id="densRange" min="0" max="100" step="1"></span>
+    <span class="val" id="densVal">50%</span>
+  </div>
+
+  <div class="seg" id="presets">
+    <button data-preset="0">原样</button>
+    <button data-preset="50">紧凑</button>
+    <button data-preset="100">极简</button>
+  </div>
+
+  <button class="peek" id="peek">对比原样</button>
+
+  <div class="site" id="siteRow" style="display:none">
+    <span class="lbl">站点</span>
+    <span class="dom" id="siteName"></span>
+    <button class="mini" id="siteOn">本站独立</button>
+    <button class="mini" id="siteOff">跟随全局</button>
   </div>
 
   <div class="meta" id="meta"></div>
   <p class="hint">只对正文文字生效；某站显示异常时，关掉开关即可恢复。</p>
+
+  <button class="reset" id="reset">恢复默认设置</button>
 
 <script src="popup.js"></script>
 </body>
