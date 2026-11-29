@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>阅读密度调参器 · 原型</title>
+<style>
+  :root{
+    --ink:#14181d; --sub:#68707c; --line:#e2e6eb; --bg:#f4f6f8; --card:#fff;
+    --accent:#2f6fed; --warn:#b4640a;
+    --rc-font:18px; --rc-lh:1.6; --rc-gap:0.7em;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+    padding:0 0 28px;
+  }
+  header{
+    position:sticky;top:0;z-index:9;background:rgba(244,246,248,.94);
+    backdrop-filter:saturate(160%) blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 14px 8px;
+  }
+  h1{font-size:15px;margin:0 0 2px;letter-spacing:.2px}
+  .sub{font-size:11px;color:var(--sub);margin:0}
+  .panel{padding:12px 14px 2px}
+  .row{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .label{font-size:12px;color:var(--sub);width:56px;flex:none}
+  .seg{display:flex;flex:1;background:#e7ebf0;border-radius:9px;padding:3px;gap:3px}
+  .seg button{
+    flex:1;border:0;background:transparent;color:#48505c;font-size:12.5px;
+    padding:7px 0;border-radius:7px;font-family:inherit;transition:.15s;
+  }
+  .seg button.on{background:#2f6fed;color:#fff;font-weight:600;
+    box-shadow:0 1px 4px rgba(47,111,237,.35)}
+  .seg button:disabled{opacity:.35}
+  .stats{padding:0 14px 10px;font-size:11.5px;color:var(--sub);
+    font-variant-numeric:tabular-nums;line-height:1.75}
+  .stats div{display:block}
+  .stats b{color:var(--ink);font-weight:600}
+  .stage{padding:0 14px}
+  .frame{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    height:430px;overflow:hidden;position:relative;box-shadow:0 1px 2px rgba(16,24,40,.05);
+  }
+  .paper{padding:16px 18px 40px;font-size:var(--rc-font);color:#1d2127;overflow:hidden;height:100%}
+  .paper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;
+    background:linear-gradient(rgba(255,255,255,0),#fff 70%);pointer-events:none}
+  .paper.baseline{--rc-lh:1.75;--rc-gap:1em}
+  .paper p{margin:var(--rc-gap) 0;line-height:var(--rc-lh);text-align:justify;
+    text-justify:inter-ideograph;word-break:break-word}
+  .paper h2{font-size:1.08em;margin:calc(var(--rc-gap) * 1.25) 0 calc(var(--rc-gap) * .55);
+    line-height:1.35}
+  .paper ul{margin:var(--rc-gap) 0;padding-left:1.25em}
+  .paper li{margin:calc(var(--rc-gap) * .28) 0;line-height:calc(var(--rc-lh) * .97)}
+  .paper blockquote{margin:var(--rc-gap) 0;padding:calc(var(--rc-gap) * .5) .85em;
+    border-left:3px solid #d2d9e2;color:#4a525e;line-height:calc(var(--rc-lh) * .98)}
+  .tip{padding:8px 14px 0;font-size:11px;color:var(--sub);line-height:1.6}
+  .outwrap{padding:12px 14px 0}
+  .outbar{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .outbar h2{font-size:12.5px;margin:0;font-weight:600}
+  .btn{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font:12px/1 inherit;padding:7px 12px;border-radius:8px}
+  .btn:active{background:#eef1f5}
+  pre{background:#11161d;color:#d6e2f0;font:11px/1.55 ui-monospace,Menlo,Consolas,monospace;
+    padding:11px 12px;border-radius:10px;overflow:auto;margin:0;max-height:230px;
+    white-space:pre;tab-size:2}
+  .hold{width:100%;margin:12px 0 0;border:1px solid var(--line);background:#fff;
+    border-radius:10px;padding:11px;font:13px/1 inherit;color:var(--ink)}
+  .hold:active{background:#e8edf5;transform:scale(.995)}
+  .note{font-size:11px;color:var(--warn);padding:8px 14px 0;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>阅读密度调参器</h1>
+  <p class="sub">字号 × 密度双轴 · 只改间距与行高，不动字号以外的任何东西</p>
+</header>
+
+<div class="panel">
+  <div class="row">
+    <span class="label">字号</span>
+    <div class="seg" id="segFont">
+      <button data-font="14">14</button>
+      <button data-font="16">16</button>
+      <button data-font="18">18</button>
+      <button data-font="21">21</button>
+    </div>
+  </div>
+  <div class="row">
+    <span class="label">密度</span>
+    <div class="seg" id="segDensity">
+      <button data-d="0">松</button>
+      <button data-d="1">紧凑</button>
+      <button data-d="2">极简</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<div class="stage">
+  <div class="frame">
+    <div class="paper" id="paper">
+      <p>排版这件事，大多数人以为自己在意的是字体，其实真正决定「读得累不累」的，是空白怎么分配。</p>
+      <h2>一、空白不是浪费</h2>
+      <p>中文长文在手机上最难读的地方，从来不是字小，而是每一段之间的空隙太大。你一屏只能看到三四个段落，注意力不断被切断，读到后面就忘了前面在说什么。</p>
+      <p>把段落间距压到原来的六成，行高从 1.75 收到 1.5，同一屏能多显示五行左右。别小看这五行，它让一个自然段的逻辑能完整落在一屏里。</p>
+      <h2>二、该保留的空白</h2>
+      <ul>
+        <li>标题前后的间距要留，这是结构的呼吸口</li>
+        <li>引用块要有明显的左边线，否则读者会当成正文</li>
+        <li>列表项之间可以贴紧，但每条内部的折行要松</li>
+      </ul>
+      <blockquote>收紧的不是所有空白，而是那些没有任何信息量的空白。</blockquote>
+      <p>这也解释了为什么很多阅读模式看起来干净，但读起来依然累：它们把字号调小了，却把间距保留了。</p>
+      <p>所以真正有效的压缩，一定同时管两件事：把无信息的空白收掉，把有信息的结构留住。</p>
+    </div>
+  </div>
+  <button class="hold" id="hold">对比原样（16px · 默认排版）</button>
+</div>
+
+<p class="note" id="note"></p>
+
+<div class="outwrap">
+  <div class="outbar">
+    <h2>生成的 CSS</h2>
+    <button class="btn" id="copy">复制</button>
+  </div>
+  <pre id="css"></pre>
+</div>
+
+<p class="tip">只压文字元素（p / li / h2 / blockquote）的 margin 与 line-height，不碰任何容器布局，所以不会把网站搞塌。字号档位越大，允许收得越紧。</p>
+
+<script>
+(function(){
+  var FONTS=[14,16,18,21];
+  // 每个字号允许的最小（最紧）行高与段距，字号越大越敢收紧
+  var LIMIT={
+    14:{lh:1.56,gap:0.56},
+    16:{lh:1.50,gap:0.50},
+    18:{lh:1.44,gap:0.42},
+    21:{lh:1.36,gap:0.32}
+  };
+  var LOOSE={lh:1.75,gap:1.00};
+  var DENSE=["松","紧凑","极简"];
+
+  var state={font:18,d:1};
+
+  var $=function(s){return document.querySelector(s)};
+
+  function calc(){
+    var f=state.font, lim=LIMIT[f];
+    var t=state.d/2;                       // 0 / .5 / 1
+    var lh=LOOSE.lh+(lim.lh-LOOSE.lh)*t;
+    var gap=LOOSE.gap+(lim.gap-LOOSE.gap)*t;
+    return {font:f,lh:+lh.toFixed(3),gap:+gap.toFixed(3)};
+  }
+
+  function render(){
+    if(comparing){ comparing=false; restoreReal(); $("#hold").textContent="对比原样（16px · 默认排版）"; }
+    var c=calc(), paper=$("#paper");
+    paper.style.setProperty("--rc-font",c.font+"px");
+    paper.style.setProperty("--rc-lh",c.lh);
+    paper.style.setProperty("--rc-gap",c.gap+"em");
+
+    // 段距用 em 会随字号变化，这里按字号折成 px 输出，方便用户复制
+    var gapPx=(c.gap*c.font).toFixed(1);
+    var blockGap=(c.gap*c.font*1.25).toFixed(1);
+    var blockGapB=(c.gap*c.font*.55).toFixed(1);
+    var liGap=(c.gap*c.font*.28).toFixed(1);
+
+    var css=[
+      "/* 阅读密度：" + c.font + "px · " + DENSE[state.d] + " */",
+      ":root{",
+      "  --rc-font:" + c.font + "px;",
+      "  --rc-lh:" + c.lh + ";",
+      "  --rc-gap:" + gapPx + "px;",
+      "}",
+      "body{font-size:var(--rc-font)}",
+      "p{",
+      "  margin:" + gapPx + "px 0;",
+      "  line-height:var(--rc-lh);",
+      "  text-align:justify;",
+      "}",
+      "li{",
+      "  margin:" + liGap + "px 0;",
+      "  line-height:calc(var(--rc-lh) * .97);",
+      "}",
+      "h2,h3{",
+      "  margin:" + blockGap + "px 0 " + blockGapB + "px;",
+      "  line-height:1.35;",
+      "}",
+      "blockquote{",
+      "  margin:" + gapPx + "px 0;",
+      "  padding:" + (gapPx*0.5).toFixed(1) + "px .85em;",
+      "}"
+    ].join("\n");
+    $("#css").textContent=css;
+
+    updateStats();
+    syncButtons();
+  }
+
+  var BASE=null;
+  function countVisible(){
+    var p=$("#paper"), box=p.getBoundingClientRect(), limit=box.bottom-38;
+    var seen=0, full=0, partial=0;
+    p.querySelectorAll("p,li,h2,blockquote").forEach(function(el){
+      var r=el.getBoundingClientRect();
+      var txt=el.textContent.replace(/\s/g,"").length;
+      if(r.bottom<=limit){full++;seen+=txt;}
+      else if(r.top<limit){
+        partial++;
+        var ratio=(limit-r.top)/Math.max(1,r.height);
+        seen+=Math.round(txt*Math.max(0,Math.min(1,ratio)));
+      }
+    });
+    return {seen:seen,full:full,partial:partial};
+  }
+  // 基准 = 浏览器默认：16px + 1.75 行高 + 1em 段距
+  function measureBase(){
+    var p=$("#paper");
+    var f=p.style.getPropertyValue("--rc-font")||"18px";
+    var l=p.style.getPropertyValue("--rc-lh")||"1.44";
+    var g=p.style.getPropertyValue("--rc-gap")||"0.42em";
+    p.style.setProperty("--rc-font","16px");
+    p.style.setProperty("--rc-lh","1.75");
+    p.style.setProperty("--rc-gap","1em");
+    var n=countVisible().seen;
+    p.style.setProperty("--rc-font",f);
+    p.style.setProperty("--rc-lh",l);
+    p.style.setProperty("--rc-gap",g);
+    return n;
+  }
+  function updateStats(){
+    var r=countVisible(), c=calc();
+    var eff=Math.round(c.font*SCALE);
+    var scaleTxt=SCALE>1.06?"（浏览器放大 ×"+SCALE.toFixed(2)+"）":"";
+    var cmp="";
+    if(BASE&&BASE>0){
+      var d=Math.round((r.seen/BASE-1)*100);
+      cmp=" · 比原样 <b>"+(d>=0?"+":"")+d+"%</b>";
+    }
+    $("#stats").innerHTML=
+      "<div>首屏 <b>"+r.seen+"</b> 字"+cmp+"</div>"+
+      "<div>字号 <b>"+c.font+"px</b> · 行高 <b>"+c.lh+"</b> · 段距 <b>"+c.gap+"em</b></div>"+
+      "<div>实际渲染约 <b>"+eff+"px</b>"+scaleTxt+"</div>";
+  }
+
+  function syncButtons(){
+    $("#segFont").querySelectorAll("button").forEach(function(b){
+      var on=b.dataset.font==String(state.font);
+      b.setAttribute("aria-pressed", on?"true":"false");
+      b.classList.toggle("on",on);
+      b.style.background = on ? "#2f6fed" : "transparent";
+      b.style.color = on ? "#ffffff" : "#48505c";
+      b.style.fontWeight = on ? "600" : "400";
+      b.disabled=false;
+    });
+    $("#segDensity").querySelectorAll("button").forEach(function(b){
+      var on=b.dataset.d==String(state.d);
+      b.setAttribute("aria-pressed", on?"true":"false");
+      b.classList.toggle("on",on);
+      b.style.background = on ? "#2f6fed" : "transparent";
+      b.style.color = on ? "#ffffff" : "#48505c";
+      b.style.fontWeight = on ? "600" : "400";
+    });
+    // 小字号时禁掉「极简」，避免挤成一团
+    if(state.font<=14 && state.d===2){
+      $("#note").textContent="14px 下不建议用极简档：行高会低于 1.5，中文容易糊成一片。";
+    }else{
+      $("#note").textContent="";
+    }
+  }
+
+  $("#segFont").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    state.font=+b.dataset.font;
+    if(state.font<=14 && state.d===2) state.d=1;   // 自动退一档
+    render();
+  });
+  $("#segDensity").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    state.d=+b.dataset.d;
+    render();
+  });
+
+  // 对比原样：点一下切到原样，再点一下切回。
+  // 注意不能靠加 class——render() 写的是内联变量，内联优先级高于 class 规则。
+  var paper=$("#paper"), comparing=false, saved=null;
+  function applyBaseline(){
+    saved={
+      font:paper.style.getPropertyValue("--rc-font"),
+      lh:paper.style.getPropertyValue("--rc-lh"),
+      gap:paper.style.getPropertyValue("--rc-gap")
+    };
+    paper.style.setProperty("--rc-font","16px");
+    paper.style.setProperty("--rc-lh","1.75");
+    paper.style.setProperty("--rc-gap","1em");
+  }
+  function restoreReal(){
+    if(!saved) return;
+    paper.style.setProperty("--rc-font",saved.font||"18px");
+    paper.style.setProperty("--rc-lh",saved.lh||"1.44");
+    paper.style.setProperty("--rc-gap",saved.gap||"0.42em");
+    saved=null;
+  }
+  $("#hold").addEventListener("click",function(){
+    if(comparing){ restoreReal(); comparing=false; this.textContent="对比原样（点一下切换）"; }
+    else{ applyBaseline(); comparing=true; this.textContent="已切到原样 · 点一下恢复"; }
+    updateStats();
+  });
+
+  // 实测浏览器有没有把字号放大（小米浏览器默认会放大）
+  var SCALE=(function(){
+    var el=document.createElement("span");
+    el.textContent="永";
+    el.style.cssText="position:absolute;left:-9999px;top:0;line-height:1;font-size:16px;visibility:hidden";
+    document.body.appendChild(el);
+    var h=el.getBoundingClientRect().height;
+    document.body.removeChild(el);
+    return (h>0 && h<96)?h/16:1;
+  })();
+
+  $("#copy").addEventListener("click",function(){
+    var t=$("#css").textContent, ta=document.createElement("textarea");
+    ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    var ok=false;
+    try{ok=document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);
+    if(!ok && navigator.clipboard){navigator.clipboard.writeText(t).catch(function(){})}
+    var b=$("#copy"), old=b.textContent;
+    b.textContent="已复制"; setTimeout(function(){b.textContent=old},1200);
+  });
+
+  render();
+  // 基准依赖排版落地，延后一拍再测
+  setTimeout(function(){ BASE=measureBase(); updateStats(); },80);
+})();
+</script>
+</body>
+</html>
