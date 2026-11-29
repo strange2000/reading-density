@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>阅读密度</title>
+<style>
+  :root{--ink:#14181d;--sub:#68707c;--line:#e3e7ec;--bg:#fff;--accent:#2f6fed}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:296px;background:var(--bg);color:var(--ink);
+    font:13px/1.5 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;
+    padding:12px 14px 14px}
+  header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  h1{font-size:14px;font-weight:600;letter-spacing:.2px}
+  .switch{margin-left:auto;position:relative;width:42px;height:24px;flex:none}
+  .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0}
+  .switch i{display:block;width:42px;height:24px;background:#c3cad4;border-radius:12px;
+    transition:.18s;position:relative;box-shadow:inset 0 1px 2px rgba(16,24,40,.18)}
+  .switch i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;
+    background:#fff;border-radius:50%;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+  .switch input:checked + i{background:var(--accent);box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+  .switch input:checked + i::after{left:21px}
+  .row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .lbl{width:34px;flex:none;font-size:11.5px;color:var(--sub)}
+  .seg{display:flex;flex:1;gap:4px}
+  .seg button{flex:1;border:1px solid var(--line);background:#fff;color:#3d4551;
+    font:12px/1 inherit;padding:8px 0;border-radius:8px;cursor:pointer}
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .meta{font-size:11px;color:var(--sub);line-height:1.65;border-top:1px solid var(--line);
+    margin-top:4px;padding-top:9px}
+  .meta b{color:var(--ink);font-weight:600}
+  .hint{font-size:10.5px;color:#8b939e;margin-top:7px;line-height:1.6}
+</style>
+</head>
+<body>
+  <header>
+    <h1>阅读密度</h1>
+    <label class="switch"><input type="checkbox" id="enabled"><i></i></label>
+  </header>
+
+  <div class="row">
+    <span class="lbl">字号</span>
+    <div class="seg" id="segFont">
+      <button data-font="14">14</button>
+      <button data-font="16">16</button>
+      <button data-font="18">18</button>
+      <button data-font="21">21</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <span class="lbl">密度</span>
+    <div class="seg" id="segDensity">
+      <button data-d="0">松</button>
+      <button data-d="1">紧凑</button>
+      <button data-d="2">极简</button>
+    </div>
+  </div>
+
+  <div class="meta" id="meta"></div>
+  <p class="hint">只对正文文字生效；某站显示异常时，关掉开关即可恢复。</p>
+
+<script src="popup.js"></script>
+</body>
+</html>
