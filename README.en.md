@@ -75,6 +75,7 @@ Three presets — `As-is` / `Compact` / `Tight` — snap the dials to the corres
 - **No analytics, no accounts, no tracking**
 - **No uploads**: settings live only in `chrome.storage.local`, on your device
 - **No content reading**: it injects a stylesheet and nothing else
+- **`tabs` is used for the hostname only**: to remember a setting per site; it never reads page content, history or other tabs
 
 ## 🧩 How it works
 
