@@ -30,7 +30,13 @@ It only touches font size, line height and paragraph spacing — never layout, s
 
 ## 📊 How it differs from the built-in controls
 
-Same article, same screen (1080×2400, screenshots in local `docs/`):
+<p align="center">
+  <img src="docs/screenshot-before-3x4.jpg" width="45%" alt="Before">
+  <img src="docs/screenshot-after-3x4.jpg" width="45%" alt="After">
+</p>
+<p align="center"><sub>Left: page as-is　·　Right: font 21px + density 100%</sub></p>
+
+Same article, same screen (1080×2400):
 
 | Approach | Lines/screen | Chars/line | Chars/screen | vs. original |
 | --- | --- | --- | --- | --- |

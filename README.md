@@ -30,7 +30,13 @@
 
 ## 📊 跟浏览器自带功能的区别
 
-同一篇文章、同一块屏幕（1080×2400，实测截图见本地 `docs/`）：
+<p align="center">
+  <img src="docs/screenshot-before-3x4.jpg" width="45%" alt="开启前">
+  <img src="docs/screenshot-after-3x4.jpg" width="45%" alt="开启后">
+</p>
+<p align="center"><sub>左：网页原样　·　右：字号 21px + 密度 100%</sub></p>
+
+同一篇文章、同一块屏幕（1080×2400）：
 
 | 方案 | 行数/屏 | 每行字数 | 一屏字数 | 相对原样 |
 | --- | --- | --- | --- | --- |
