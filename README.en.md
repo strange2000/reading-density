@@ -26,7 +26,7 @@ It only touches font size, line height and paragraph spacing — never layout, s
 > The browser's built-in "Text size" only **scales everything up**: bigger glyphs, bigger leading, and *fewer* words per screen.
 > "Page zoom" is even blunter — it scales images and buttons too, and you end up scrolling sideways.
 >
-> This extension splits **font size** and **spacing** into two independent dials. You can make text 30% larger *without* losing a single line per screen.
+> This extension splits **font size** and **spacing** into two independent dials. Enlarge text by 31% and a browser costs you 40% of the content; this costs you 25%.
 
 ## 📊 How it differs from the built-in controls
 
