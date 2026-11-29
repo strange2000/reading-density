@@ -2,6 +2,14 @@
 
 每次改动都对应仓库里的一次提交，提交信息以版本号开头。
 
+## 参赛状态
+
+- **2026-11-29 14:42:52** 已提交到小米浏览器创作中心
+- 作品页：<https://vibe-coding.browser.miui.com/plugins?pluginId=31>
+- 作品 ID：`pluginId=31`，名称「阅读密度」，赛道：浏览器扩展程序 · 创意扩展程序
+- 提交版本：**0.3.1**（即 Release 附件 `reading-density-0.3.1.zip`）
+- 提交后不可修改；后续若有修复只能作为新版本重新上传
+
 ## 仓库（未发版）
 - 新增双语 README（[中文](README.md) / [English](README.en.md)），含与浏览器自带字号功能的实测对照表
 - 新增 `LICENSE`（MIT）
