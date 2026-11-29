@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "阅读密度",
+  "version": "0.1.0",
+  "description": "把网页里没有信息量的空白收掉，让同一个屏幕装下更多字，或者把字放大而不多占屏幕。只改文字元素的字号、行高与间距，不动任何布局。",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "阅读密度"
+  }
+}
