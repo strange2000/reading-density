@@ -30,15 +30,17 @@ It only touches font size, line height and paragraph spacing — never layout, s
 
 ## 📊 How it differs from the built-in controls
 
-Same article, same screen (measurements recorded in [CHANGELOG](CHANGELOG.md)):
+Same article, same screen (1080×2400, screenshots in local `docs/`):
 
-| Approach | Height per line | Lines per screen | Text size |
-| --- | --- | --- | --- |
-| Page as-is (16px / leading 1.75) | ≈77px | 26 | baseline |
-| Browser "Text size" bumped to 21px | ≈99px | 20.5 | +31% |
-| **This extension, 21px + density 100%** | **≈77px** | **26** | **+31%** |
+| Approach | Lines/screen | Chars/line | Chars/screen | vs. original |
+| --- | --- | --- | --- | --- |
+| Page as-is (16px / leading 1.75) | 26.9 | ~22 | **~590** | baseline |
+| Browser "Text size" at 21px | 20.5 | ~17 | **~350** | **−41%** |
+| **This extension, 21px + density 100%** | **26.4** | **~17** | **~450** | **−24%** |
 
-A browser cannot do "bigger text without costing screen space" — its leading is derived from the font size. Here the two are decoupled.
+Enlarge the text by the same 31% and the browser costs you four tenths of your screen; this extension costs you a quarter — **half the loss**.
+
+To be honest: with bigger glyphs, one screen can't hold exactly as many characters (each line holds fewer). What this does is **pull the leading down with it and cut the loss in half**. A browser can't, because its leading is derived from the font size.
 
 ## 🚀 Install (Mi Browser)
 
