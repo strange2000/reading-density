@@ -1,0 +1,25 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 仓库自检
+        run: node tools/check.mjs --verbose
+      - name: 还原图标并打包（验证 build.sh 真能跑）
+        run: |
+          sh ext/icons/restore-icons.sh
+          sh build.sh

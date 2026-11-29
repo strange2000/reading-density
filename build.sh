@@ -1,5 +1,5 @@
 #!/bin/sh
-# 把 extension/ 打成可直接导入小米浏览器的 zip。
+# 把 ext/ 打成可直接导入小米浏览器的 zip（图标先由 ext/icons/restore-icons.sh 还原）。
 # 用法：sh build.sh
 set -e
 
