@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/banner.svg" alt="reading-density — 字放大、行距收紧，同样把字放大 31%，一屏少损失一半内容" width="100%">
+
 <h1>📖 阅读密度 · Reading Density</h1>
 
 <p>

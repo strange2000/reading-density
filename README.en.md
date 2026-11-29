@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/banner.svg" alt="reading-density — bigger text, tighter lines, the same screen holds more" width="100%">
+
 <h1>📖 Reading Density</h1>
 
 <p>
