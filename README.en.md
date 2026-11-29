@@ -1,0 +1,107 @@
+<div align="center">
+
+<h1>📖 Reading Density</h1>
+
+<p>
+<b>🌐 Language / 语言</b><br>
+<a href="README.md"><img src="https://img.shields.io/badge/简体中文-%E5%88%87%E6%8D%A2%E8%AF%AD%E8%A8%80-2f6feb?style=for-the-badge" alt="switch language" height="28"></a>
+<a href="README.en.md"><img src="https://img.shields.io/badge/English-current-brightgreen?style=for-the-badge" alt="current" height="28"></a><br>
+<sub>Current: English　·　切换到简体中文 →</sub>
+</p>
+
+<p>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3da639?style=for-the-badge" alt="MIT"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-ff8f2e?style=for-the-badge" alt="0.3.0"></a>
+<a href="#-install-mi-browser"><img src="https://img.shields.io/badge/platform-Mi%20Browser%20%C2%B7%20Android-2f6feb?style=for-the-badge" alt="platform"></a>
+<a href="#-privacy"><img src="https://img.shields.io/badge/offline-no%20network-8b96a8?style=for-the-badge" alt="offline"></a>
+<a href="#"><img src="https://img.shields.io/badge/size-15%20KB-c85cff?style=for-the-badge" alt="size"></a>
+</p>
+
+<p><b>Strip the blank space that carries no information, so one screen holds more words.</b><br>
+It only touches font size, line height and paragraph spacing — never layout, so it cannot break a site.</p>
+
+</div>
+
+> ### 🎯 The problem
+> The browser's built-in "Text size" only **scales everything up**: bigger glyphs, bigger leading, and *fewer* words per screen.
+> "Page zoom" is even blunter — it scales images and buttons too, and you end up scrolling sideways.
+>
+> This extension splits **font size** and **spacing** into two independent dials. You can make text 30% larger *without* losing a single line per screen.
+
+## 📊 How it differs from the built-in controls
+
+Same article, same screen (measurements recorded in [CHANGELOG](CHANGELOG.md)):
+
+| Approach | Height per line | Lines per screen | Text size |
+| --- | --- | --- | --- |
+| Page as-is (16px / leading 1.75) | ≈77px | 26 | baseline |
+| Browser "Text size" bumped to 21px | ≈99px | 20.5 | +31% |
+| **This extension, 21px + density 100%** | **≈77px** | **26** | **+31%** |
+
+A browser cannot do "bigger text without costing screen space" — its leading is derived from the font size. Here the two are decoupled.
+
+## 🚀 Install (Mi Browser)
+
+1. Get `reading-density-x.y.z.zip` from [Releases](https://github.com/strange2000/reading-density/releases), or build it yourself
+2. Mi Browser → **⋯ menu** (bottom right) → **Extensions**
+3. Top-right **⋯** → **Import local extension file** → pick the zip
+4. If it says "already exists", delete the old copy in the extension list first
+5. **Reload any open tab** — content scripts only inject on page load
+
+> Built for Mi Browser on Android (verified on 20.x). Also loads in desktop Chrome/Edge.
+
+## 🎛️ Usage
+
+Tap the toolbar icon. Two dials:
+
+- **Font size**: 12–24px, in 0.5 steps
+- **Density**: 0–100%; `0` is exactly the page as-is, `100` is the tightest leading that font size allows
+
+Three presets — `As-is` / `Compact` / `Tight` — snap the dials to the corresponding values.
+
+**Compare with original**: temporarily reveals the untouched page without changing a single setting. Tap again to restore.
+
+**Per-site memory**: every site is built differently, so settings can be stored per domain.
+- `This site` — save the current values as this domain's own profile
+- `Follow global` — delete that profile and fall back to the global values
+
+**Reset defaults**: clears everything, including per-site profiles. Two-step confirmation with a 3-second timeout to prevent accidents.
+
+## 🔒 Privacy
+
+- **No network access**: not a single `fetch` or `XMLHttpRequest` in the code
+- **No analytics, no accounts, no tracking**
+- **No uploads**: settings live only in `chrome.storage.local`, on your device
+- **No content reading**: it injects a stylesheet and nothing else
+
+## 🧩 How it works
+
+Add one stylesheet with `!important`, touching only four properties: `font-size`, `line-height`, `margin`, and (for blockquotes) `padding`.
+
+- Covers `p / li / dd / dt / figcaption / blockquote / td / th`
+- Fallback rule `div:not(:has(> block-level child))` for sites that use `div` as paragraphs
+- **Never touches** `display / position / width / flex`, so layout stays intact
+- `pre` is pinned to 13px so code blocks never overflow horizontally
+
+## ⚠️ Known limits
+
+- Only `http/https`; local `file://` pages are not injected
+- Sites whose body text sits inside `div`s that contain block-level children may be missed
+- A few sites may see non-body text (labels, buttons) enlarged too — flip the switch off to undo
+- `:has()` requires a reasonably recent Chromium (Mi Browser 20.x is fine)
+
+## 🛠️ Build from source
+
+```sh
+sh build.sh          # produces reading-density-<version>.zip
+```
+
+Icons are archived as `ext/icons/*.png.b64` (binaries can't be committed directly):
+
+```sh
+sh ext/icons/restore-icons.sh
+```
+
+## 📄 License
+
+[MIT](LICENSE) — use it, change it, just keep the copyright notice.

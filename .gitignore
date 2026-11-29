@@ -1,0 +1,9 @@
+# 打包产物
+*.zip
+
+# 图标由 *.png.b64 还原，避免重复提交二进制
+extension/icons/*.png
+
+# 临时
+.DS_Store
+Thumbs.db
