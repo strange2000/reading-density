@@ -11,7 +11,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3da639?style=for-the-badge" alt="MIT"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-ff8f2e?style=for-the-badge" alt="0.3.0"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.1-ff8f2e?style=for-the-badge" alt="0.3.1"></a>
 <a href="#-安装小米浏览器"><img src="https://img.shields.io/badge/platform-%E5%B0%8F%E7%B1%B3%E6%B5%8F%E8%A7%88%E5%99%A8%20%C2%B7%20Android-2f6feb?style=for-the-badge" alt="platform"></a>
 <a href="#-隐私"><img src="https://img.shields.io/badge/%E4%B8%8D%E8%81%94%E7%BD%91-%E7%BA%AF%E6%9C%AC%E5%9C%B0-8b96a8?style=for-the-badge" alt="offline"></a>
 <a href="#"><img src="https://img.shields.io/badge/size-15%20KB-c85cff?style=for-the-badge" alt="size"></a>

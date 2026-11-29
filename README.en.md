@@ -11,7 +11,7 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3da639?style=for-the-badge" alt="MIT"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-ff8f2e?style=for-the-badge" alt="0.3.0"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.1-ff8f2e?style=for-the-badge" alt="0.3.1"></a>
 <a href="#-install-mi-browser"><img src="https://img.shields.io/badge/platform-Mi%20Browser%20%C2%B7%20Android-2f6feb?style=for-the-badge" alt="platform"></a>
 <a href="#-privacy"><img src="https://img.shields.io/badge/offline-no%20network-8b96a8?style=for-the-badge" alt="offline"></a>
 <a href="#"><img src="https://img.shields.io/badge/size-15%20KB-c85cff?style=for-the-badge" alt="size"></a>
