@@ -15,6 +15,7 @@
 <a href="#-安装小米浏览器"><img src="https://img.shields.io/badge/platform-%E5%B0%8F%E7%B1%B3%E6%B5%8F%E8%A7%88%E5%99%A8%20%C2%B7%20Android-2f6feb?style=for-the-badge" alt="platform"></a>
 <a href="#-隐私"><img src="https://img.shields.io/badge/%E4%B8%8D%E8%81%94%E7%BD%91-%E7%BA%AF%E6%9C%AC%E5%9C%B0-8b96a8?style=for-the-badge" alt="offline"></a>
 <a href="#"><img src="https://img.shields.io/badge/size-15%20KB-c85cff?style=for-the-badge" alt="size"></a>
+<a href="https://github.com/strange2000/reading-density/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/strange2000/reading-density/check.yml?style=for-the-badge&amp;label=check" alt="check"></a>
 </p>
 
 <p><b>把网页里没有信息量的空白收掉，让同一个屏幕装下更多字。</b><br>

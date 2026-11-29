@@ -11,6 +11,7 @@
 - 提交后不可修改；后续若有修复只能作为新版本重新上传
 
 ## 仓库（未发版）
+- 新增仓库自检 `tools/check.mjs` + GitHub Actions（`.github/workflows/check.yml`）：版本号三处一致（manifest / CHANGELOG / 参赛提交版本）、manifest 引用的文件都在、禁止再出现 `extension/`；CI 里还会真的还原图标跑一遍 `build.sh`
 - 新增双语 README（[中文](README.md) / [English](README.en.md)），含与浏览器自带字号功能的实测对照表
 - 新增 `LICENSE`（MIT）
 - 新增 `build.sh`：校验必填文件与图标存在性，产出可直接导入的 zip

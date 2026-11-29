@@ -15,6 +15,7 @@
 <a href="#-install-mi-browser"><img src="https://img.shields.io/badge/platform-Mi%20Browser%20%C2%B7%20Android-2f6feb?style=for-the-badge" alt="platform"></a>
 <a href="#-privacy"><img src="https://img.shields.io/badge/offline-no%20network-8b96a8?style=for-the-badge" alt="offline"></a>
 <a href="#"><img src="https://img.shields.io/badge/size-15%20KB-c85cff?style=for-the-badge" alt="size"></a>
+<a href="https://github.com/strange2000/reading-density/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/strange2000/reading-density/check.yml?style=for-the-badge&amp;label=check" alt="check"></a>
 </p>
 
 <p><b>Strip the blank space that carries no information, so one screen holds more words.</b><br>
