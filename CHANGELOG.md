@@ -15,6 +15,7 @@
 - 新增 `LICENSE`（MIT）
 - 新增 `build.sh`：校验必填文件与图标存在性，产出可直接导入的 zip
 - 新增 `.gitignore`（排除打包产物与还原出来的 PNG）
+- 修 `build.sh` 的扩展目录名（`EXT=extension` → 实际目录是 `ext/`，之前会直接报「找不到 extension/manifest.json」）；`.gitignore` 里同一处路径同步改正；README 把「先还原图标、再打包」的顺序写对，并注明依赖 `zip` 命令（缺 `zip` 时脚本直接给提示，不再 `command not found`）
 
 ## 0.3.1 — 按官方扩展开发规范做合规修正
 - `跟随全局` 文案补充影响范围：作用于所有网站（规范明确要求）

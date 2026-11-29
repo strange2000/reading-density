@@ -101,15 +101,14 @@
 
 ## 🛠️ 从源码构建
 
-```sh
-sh build.sh          # 产出 阅读密度-<version>.zip
-```
-
-图标在仓库里以 `ext/icons/*.png.b64` 存档（二进制无法直接提交），先还原：
+图标在仓库里以 `ext/icons/*.png.b64` 存档（二进制无法直接提交），先还原、再打包：
 
 ```sh
-sh ext/icons/restore-icons.sh
+sh ext/icons/restore-icons.sh   # 还原 4 个图标 PNG
+sh build.sh                     # 产出 阅读密度-<version>.zip
 ```
+
+`build.sh` 需要 `zip` 命令：macOS / Linux 自带；Windows 用 Git Bash，或 `winget install GnuWin32.Zip`。
 
 ## 📄 许可
 

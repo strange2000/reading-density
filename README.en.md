@@ -101,15 +101,14 @@ Add one stylesheet with `!important`, touching only four properties: `font-size`
 
 ## 🛠️ Build from source
 
-```sh
-sh build.sh          # produces reading-density-<version>.zip
-```
-
-Icons are archived as `ext/icons/*.png.b64` (binaries can't be committed directly):
+Icons are archived as `ext/icons/*.png.b64` (binaries can't be committed directly) — restore them first, then package:
 
 ```sh
-sh ext/icons/restore-icons.sh
+sh ext/icons/restore-icons.sh   # restores the 4 icon PNGs
+sh build.sh                     # produces reading-density-<version>.zip
 ```
+
+`build.sh` needs the `zip` command: bundled with macOS / Linux; on Windows use Git Bash, or `winget install GnuWin32.Zip`.
 
 ## 📄 License
 
