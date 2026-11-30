@@ -5,6 +5,7 @@
 ## 参赛状态
 
 - **2026-11-29 14:42:52** 已提交到小米浏览器创作中心
+- **2026-11-29** ✅ **通过审核**（提交后即出现在公开作品列表，`pluginId=31`）
 - 作品页：<https://vibe-coding.browser.miui.com/plugins?pluginId=31>
 - 作品 ID：`pluginId=31`，名称「阅读密度」，赛道：浏览器扩展程序 · 创意扩展程序
 - 提交版本：**0.3.1**（即 Release 附件 `reading-density-0.3.1.zip`）
